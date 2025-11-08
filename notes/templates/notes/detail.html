@@ -1,0 +1,16 @@
+{% extends 'notes/base.html' %}
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+  <div class="card shadow-sm p-4">
+    <h1>{{ note.title }}</h1>
+    <p class="text-muted">{{ note.created_at|date:"Y-m-d H:i" }}</p>
+    <p>{{ note.content|linebreaks }}</p>
+
+    <div class="d-flex gap-2 mt-3">
+      <a href="{% url 'note_edit' note.pk %}" class="btn btn-warning">✏️ Edit</a>
+      <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger">🗑️ Delete</a>
+      <a href="{% url 'note_list' %}" class="btn btn-secondary ms-auto">← Back</a>
+    </div>
+  </div>
+{% endblock %}
